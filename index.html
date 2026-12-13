@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+        
+
+  <meta charset="UTF-8">   
+  <title>Skeleton</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/OracleFavicon/refs/heads/main/Oracle.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">    
+      
+  <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+  
+  
+  
+  <style>  
+  
+    :root {    
+      --bg: 15 18 25;    
+      --ink: 235 238 245;    
+      --glass-alpha: .14;    
+      --blur: 16px;    
+      --ring: 255 255 255;    
+      --glow: 99 102 241;    
+      --grad-x: 50%;    
+      --grad-y: 50%;    
+      --hue: 0;    
+      --angle: 135deg;    
+    }    
+    * { box-sizing: border-box; }    
+    html, body {    
+      height: 100%;    
+      margin: 0;    
+      font: 500 16px/1.4 'Product Sans', sans-serif;    
+      color: rgb(var(--ink));    
+      overflow-x: hidden;     
+    }    
+  
+    body {    
+      display: flex;    
+      flex-direction: column;    
+      min-height: 100vh;       
+      padding-top: 0;  
+    }    
+  
+  /* ===============================
+   FONDO DIFUSO MULTICOLOR (CENTRADO)
+   =============================== */
+
+#luma-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -999;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000;
+}
+
+.luma-blob {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  max-width: 800px;
+  max-height: 800px;
+  border-radius: 50%;
+  opacity: 0.75;
+  mix-blend-mode: screen;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(100px);
+
+  /* Animación combinada: movimiento + rotación */
+  animation: blobAnimation 40s ease-in-out infinite alternate,
+             colorChange 20s ease-in-out infinite alternate;
+}
+
+/* Diferentes duraciones para cada blob */
+.luma-blob.b1 { background: #7f0000; animation-duration: 38s, 18s; }
+.luma-blob.b2 { background: #007f00; animation-duration: 42s, 22s; }
+.luma-blob.b3 { background: #00007f; animation-duration: 36s, 20s; }
+
+/* Animación combinada: movimiento + giro */
+@keyframes blobAnimation {
+  0%   { transform: translate(-50%, -50%) translateX(-15%) translateY(-10%) scale(0.5) rotate(0deg); }
+  25%  { transform: translate(-50%, -50%) translateX(10%) translateY(15%) scale(0.8) rotate(90deg); }
+  50%  { transform: translate(-50%, -50%) translateX(5%) translateY(-10%) scale(0.3) rotate(180deg); }
+  75%  { transform: translate(-50%, -50%) translateX(-10%) translateY(10%) scale(0.4) rotate(270deg); }
+  100% { transform: translate(-50%, -50%) translateX(-15%) translateY(-5%) scale(0.6) rotate(360deg); }
+}
+
+/* Cambio suave de color */
+@keyframes colorChange {
+  0%   { filter: blur(100px) hue-rotate(0deg); }
+  50%  { filter: blur(100px) hue-rotate(180deg); }
+  100% { filter: blur(100px) hue-rotate(360deg); }
+}
+
+    /* CABECERA TRANSLÚCIDA CON HALO LIMITADO Y ANIMACIÓN */
+    .glass-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-40px);
+      animation: fadeDown 0.8s forwards ease-out;
+      overflow: hidden; 
+    }
+
+    @keyframes fadeDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-header .brand {
+      position: absolute; 
+      top: 8px; 
+      left: 16px; 
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .glass-header .title {
+      margin: 0 auto; 
+      font-size: 1.7rem; 
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    
+    .glass-header .info {
+      position: absolute; 
+      top: 70px; 
+      left: 16px; 
+      font-weight: 100;
+      font-size: 0.5rem;
+    }
+
+    /* Halo de luz en cabecera y footer */
+    .glass-header::before,
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; right: -50%; bottom: -50%; 
+      background: radial-gradient(200px 200px at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.6), rgba(255,255,255,0) 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      filter: blur(16px);
+      z-index: 0;
+    }
+    .glass-header.is-hot::before,
+    #footer.is-hot::before {
+      opacity: 1;
+    }
+
+    /* CONTENIDO */    
+    main { 
+      flex-grow: 1; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      margin-top: 100px; 
+    }    
+    .buttons-container { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 64px 16px; }    
+
+    /* BOTONES UNICORNIO CON ANIMACIÓN ESCALONADA */    
+    .custom-btn {    
+      position: relative;    
+      width: 170px;    
+      height: 60px;    
+      border-radius: 20px;    
+      font-weight: 600;    
+      cursor: pointer;    
+      outline: none;    
+      border: none;    
+      overflow: visible;    
+      user-select: none;    
+      touch-action: none;    
+      color: #fff;    
+      background: rgba(255, 255, 255, 0.1);    
+      backdrop-filter: blur(12px);    
+      -webkit-backdrop-filter: blur(12px);    
+      box-shadow: inset 2px 2px 8px rgba(0,0,0,.3),    
+                  inset -2px -2px 8px rgba(255,255,255,.25);    
+      transition: transform 0.15s ease, box-shadow 0.4s ease;    
+      opacity: 0;  
+      transform: translateY(40px);  
+      animation: fadeSlideIn 0.6s forwards ease-out;  
+    }    
+    @keyframes fadeSlideIn {  
+      to { opacity: 1; transform: translateY(0); }  
+    }  
+    
+    .custom-btn {
+  font-family: 'Product Sans', sans-serif;
+}
+    .custom-btn span { position: relative; z-index: 3; display: block; width: 100%; height: 100%; line-height: 60px; text-align: center; }    
+    .custom-btn::before, .custom-btn::after { background: var(--__g); background-size: 300% 300%; background-position: var(--grad-x) var(--grad-y); }    
+    .custom-btn::before { content: ''; position: absolute; top: -20px; left: -20px; width: calc(100% + 40px); height: calc(100% + 40px); border-radius: 40px; pointer-events: none; filter: blur(20px); opacity: 0; z-index: 1; transition: opacity .3s ease; }    
+    .custom-btn::after { content: ''; position: absolute; top: -2px; left: -2px; width: calc(100% + 4px); height: calc(100% + 4px); border-radius: 22px; pointer-events: none; filter: blur(8px); opacity: 0; z-index: 2; transition: opacity .3s ease; }    
+    .custom-btn.active::before, .custom-btn.active::after { opacity: .9; }    
+    .custom-btn:active { transform: scale(0.92); box-shadow: inset 4px 4px 12px rgba(0,0,0,.5), inset -4px -4px 12px rgba(255,255,255,.3); }    
+    .custom-btn:hover { box-shadow: inset 2px 2px 10px rgba(0,0,0,.3), inset -2px -2px 10px rgba(255,255,255,.5), 0 0 25px rgba(255,255,255,.3); }    
+
+    /* FOOTER CON ESPACIO VERTICAL, CENTRADO Y PEGADO ABAJO */
+    #footer {
+        
+      margin-top: auto; 
+      display: flex;
+      justify-content: ;
+      align-items: ;
+      padding: 20px 20px;    /* padding vertical suficiente */
+      min-height: 200px;       /* altura eficiente para el footer */
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.8s forwards ease-out;
+      animation-delay: 0.3s;
+      position: relative;
+      overflow: hidden; 
+      text-align: center;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    #footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-status {
+  font-size: 0.7rem;
+  text-align: left;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* ESTILO NOVEDADES */
+
+.palabra-marcada {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+.punto-novedad {
+    position: absolute !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    min-width: 8px !important;
+    min-height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+
+    aspect-ratio: 1 / 1 !important;
+
+    display: block !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    top: -6px !important;
+    right: -9px !important;
+
+    box-sizing: border-box !important;
+
+    box-shadow: none !important;
+
+    line-height: 0 !important;
+
+    pointer-events: none !important;
+}
+
+.punto-novedad {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  animation: puntoNovedad 1.5s ease-in-out infinite;
+
+  box-shadow:
+    0 0 6px rgba(255,255,255,.8),
+    0 0 12px currentColor;
+}
+
+@keyframes puntoNovedad {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: .65;
+  }
+}
+
+/* AD */
+
+    .mini-browser {
+      width: 300px;
+      height: 250px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+
+    .mini-browser iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    
+
+.contenedor-script {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-script summary {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+    padding: 10px;
+    color: gray;
+}
+
+.contenedor-script summary::marker {
+    color: gray;
+}
+
+.contenedor-script summary::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) summary::after {
+    content: "Mostrar publicidad";
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ad */
+  </style>    
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root"> 
+  
+  
+<div id="luma-bg">
+  <div class="luma-blob b1 ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;"></div>
+  <div class="luma-blob b2 ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;"></div>
+  <div class="luma-blob b3 ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;"></div>
+</div>
+
+ 
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+      
+  <header class="glass-header" id="cabecera">    
+    <div class="brand"><a href="https://novadesignproject.netlify.app"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:91px;height:12px;"></span></span></a><br><br><a href="https://dialogsystem.blogspot.com/2025/08/panel-informativo-document.html"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="30" height="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:30.00/30.00;"></a></div>
+    <div class="title"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:164px;height:22px;"></span></span></div>
+    
+            
+    <div id="embed-mensual" style="
+        position: absolute;
+        right: 0px;
+        top: 30%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 80px;
+        width: 80px;
+    "></div>
+  </header>    
+  
+  
+  
+      
+  <main>    
+    <div class="buttons-container">
+        
+      <button class="custom-btn ts-sk-surface" data-url="https://oraclefile.netlify.app" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:60px;min-width:170px;"></button>
+      <button class="custom-btn ts-sk-surface" data-url="https://oraclewebmusic.netlify.app" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:60px;min-width:170px;"></button>
+      <button class="custom-btn ts-sk-surface" data-url="https://drive.google.com/file/d/1P93nB39tM1GJtr6rGmaUYA4bIkFfrY0w/view" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:61px;min-width:170px;"></button>
+    </div>    
+  </main>    
+  
+      
+<footer id="footer">
+  <div class="footer-status"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:78px;height:9px;"></span></span><font color="#fff"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:9px;"></span></span></font><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:32px;height:9px;"></span></span><font color="#f00"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:9px;"></span></span></font><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:45px;height:9px;"></span></span><font color="#0f0"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:9px;"></span></span></font><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:66px;height:9px;"></span></span><font color="#00f"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:9px;"></span></span></font><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:53px;height:9px;"></span></span></div>
+
+  <div class="footer-copy">
+ <font size="3"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:471px;height:13px;"></span></span><a href="https://www.google.com/intl/es_es/chrome/"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:232px;height:13px;"></span></span></a><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:455px;height:13px;"></span></span></font><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:434px;height:11px;"></span></span></div>
+</footer>
+  
+      
+    
+  
+  
+ 
+
+
+
+
+    
+  
+  
+  
+  
+  
+  
+  
+
+</body></html>
